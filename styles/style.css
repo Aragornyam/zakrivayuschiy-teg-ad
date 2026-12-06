@@ -4,7 +4,6 @@
 ✦ like-icon — для svg-иконки анимированного сердца
 ✦ card__like-button — для кнопки Like рядом с иконкой
 ✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
 ✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
@@ -13,4 +12,360 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: var(--main-font);
+  font-variation-settings: 'wght' var(--font-weight-regular);
+  color: var(--accent-color);
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Шапка */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  inline-size: var(--container-width);
+  block-size: var(--header-height);
+  margin: var(--header-margin-top) auto var(--header-margin-bottom);
+  padding: 25px 0;
+  border: 2px solid var(--accent-color);
+  background-color: var(--background-color);
+  font-family: var(--accent-font);
+  text-transform: uppercase;
+}
+
+.header__logo {
+  font-size: var(--header-logo-size);
+  line-height: 1;
+}
+
+.header__title {
+  font-size: var(--header-title-size);
+  line-height: 1;
+}
+
+/* Основной контент */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  inline-size: var(--container-width);
+  margin: 0 auto 50px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  border: 2px solid var(--accent-color);
+  background-color: var(--background-color);
+}
+
+.card__title {
+  padding: 5px 10px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-variation-settings: 'wght' var(--font-weight-bold);
+}
+
+.card__image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Лейблы на карточках */
+
+.card__label {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  z-index: 1;
+  opacity: 0.5;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  mix-blend-mode: hard-light;
+  text-shadow: 1px 0 0 var(--stroke-color),
+    -1px 0 0 var(--stroke-color),
+    0 1px 0 var(--stroke-color),
+    0 -1px 0 var(--stroke-color),
+    1px 1px 0 var(--stroke-color),
+    -1px -1px 0 var(--stroke-color),
+    1px -1px 0 var(--stroke-color),
+    -1px 1px 0 var(--stroke-color);
+}
+
+@supports (-webkit-text-stroke: 1px var(--stroke-color)) or (text-stroke: 1px var(--stroke-color)) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--stroke-color);
+    text-stroke: 1px var(--stroke-color);
+    text-shadow: none;
+  }
+}
+
+/* Текст карточек */
+
+.card__description-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  padding: 25px 25px 25px;
+}
+
+.card__description {
+  font-size: 18px;
+  line-height: 21px;
+  font-variation-settings: 'wght' var(--font-weight-regular);
+}
+
+/* Кнопки карточек */
+
+.card-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.card__icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: 42px;
+  block-size: 38px;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.like-icon {
+  transform-origin: center;
+}
+
+/* Общие стили кнопок Like, «Сохранить на память» и «ОК» */
+
+.button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--background-color);
+  border: 2px solid var(--accent-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-color);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  justify-content: center;
+  inline-size: 130px;
+  block-size: 38px;
+  overflow: hidden;
+}
+
+/* Кнопка «Сохранить на память» */
+
+.save-button {
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  inline-size: var(--container-width);
+  max-inline-size: 335px;
+  block-size: 51px;
+  margin: 0 auto 103px;
+  padding: 0 20px;
+}
+
+.save-button__icon {
+  position: relative;
+  z-index: 1;
+  inline-size: 21px;
+  block-size: 21px;
+  color: var(--text-color);
+  mix-blend-mode: difference;
+}
+
+/* Модальное окно */
+
+.dialog {
+  display: none;
+  inline-size: clamp(21.313rem, 20.961rem + 1.502vw, 22.313rem);
+  padding: 30px;
+  border: 2px solid var(--accent-color);
+  background-color: var(--background-color);
+  color: var(--accent-color);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.dialog__icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  inline-size: 39px;
+  block-size: 39px;
+  color: var(--text-color);
+  mix-blend-mode: difference;
+}
+
+.dialog__text {
+  flex: 1;
+  max-inline-size: 234px;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.dialog__button {
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 38px;
+}
+
+/* Эффект наведения: псевдоэлемент выезжает слева направо */
+
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::after {
+  transform: scaleX(1);
+}
+
+/* Фильтры на изображения карточек */
+
+.filter-saturate {
+  filter: saturate(273%) hue-rotate(19deg);
+}
+
+.filter-grayscale {
+  filter: grayscale(0.5) brightness(0.8);
+}
+
+.filter-sepia {
+  filter: sepia(0.6) contrast(1.1);
+}
+
+.filter-contrast {
+  filter: contrast(1.5) grayscale(0.3);
+}
+
+.filter-invert {
+  filter: invert(0.75) brightness(1.1);
+}
+
+.filter-hue-rotate {
+  filter: hue-rotate(180deg);
+}
+
+.filter-blur {
+  filter: blur(1px) grayscale(0.8) sepia(0.15) saturate(0.55);
+}
+
+.filter-multiple {
+  filter: grayscale(0.5) sepia(0.1) blur(1px) brightness(0.8) saturate(1.2) contrast(1.53);
+}
+
+/* Медиазапрос для 375px */
+
+@media (width <= 375px) {
+
+  .header {
+    gap: 20px;
+  }
+
+  .header__logo {
+    font-size: 3.063rem;
+  }
+
+  .header__title {
+    font-size: 0.875rem;
+  }
+
+  .card__image-wrapper {
+    border-top: 2px solid var(--accent-color);
+  }
+
+  .card__label {
+    top: 16px;
+    right: 11px;
+  }
+
+  .save-button {
+    flex-direction: column;
+    gap: 8px;
+    block-size: 80px;
+  }
+
+  .save-button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
 }
